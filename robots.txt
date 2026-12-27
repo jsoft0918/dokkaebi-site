@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dokkaebi.jsoftcorp.com/sitemap.xml
