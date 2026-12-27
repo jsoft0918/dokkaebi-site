@@ -65,7 +65,7 @@
 <li>Installation identifiers: random numbers created when the App is installed (Crashlytics installation UUID and Firebase installation ID)</li>
 </ul>
 <p>We do not send your name, contact details, or microphone sound. A crash report is usually sent the next time you open the App after the error. Google keeps crash reports for 90 days and then starts deleting them.</p>
-<p>Collection follows the same conditions as usage statistics (section 3-0): it starts only after the consent steps shown when the App first starts. In regions where consent is required, crash reports are sent only if you consent, and you can withdraw consent in the App's settings ("Choose ad consent again"). Records of errors that happen while collection is off stay on your device, and may be sent if you consent later.</p>
+<p>Collection follows the same conditions as usage statistics (section 3-0): it starts only after the consent steps shown when the App first starts. In regions where consent is required, crash reports are sent only if you consent, and you can withdraw consent in the App's settings ("Choose ad consent again"). If you withdraw consent, collection stops and crash reports that have not been sent yet are not sent. They are deleted the next time you open the App.</p>
 <h2>4. Microphone</h2>
 <p>The App has an optional "cheer bonus" feature. When it is on, the App reads only the <b>loudness level</b> of surrounding sound through the microphone and uses it to calculate a bonus.</p>
 <ul>
