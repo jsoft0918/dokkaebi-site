@@ -25,7 +25,7 @@
 <h2>1. Accounts and sign-in</h2>
 <p>The App has no registration or sign-in. It does not ask for your name, email address, or phone number.</p>
 <h2>2. Information stored on your device</h2>
-<p>Game progress is stored on your device: in-game money, tickets, collected prizes, settings (tilt, wrist snap, microphone cheer, vibration and sound on/off), control tuning values, and which stall tutorials you have seen. This information is not sent to our servers. It is removed when you uninstall the App or clear its data. Separately, the gameplay records described in section 3-0 are sent to Google as usage statistics.</p>
+<p>Game progress is stored on your device: in-game money, tickets, collected prizes, settings (tilt, wrist snap, microphone cheer, vibration and sound on/off), control tuning values, and which stall tutorials you have seen. This information is not sent to our servers. It is removed when you uninstall the App or clear its data. Separately, the gameplay records described in section 3-0 are sent to Google as usage statistics. If the App hits an error, the crash reports described in section 3-2 are also sent to Google.</p>
 <h2>3. Ads and advertising ID</h2>
 <p>The App uses Google AdMob to show rewarded ads (currently in use). Ads are shown only when you choose to watch one.</p>
 <ul>
@@ -48,14 +48,24 @@
 <h2>3-1. International transfers of data</h2>
 <p>The App itself sends nothing to the developer. The transfers below are made by the Google AdMob SDK and the Firebase SDK built into the App.</p>
 <ul>
-<li>Recipient: Google LLC (Google AdMob and Google Analytics for Firebase). For questions, use the contact routes in Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</li>
+<li>Recipient: Google LLC (Google AdMob, Google Analytics for Firebase, and Firebase Crashlytics). For questions, use the contact routes in Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</li>
 <li>Countries: the United States and other countries where Google operates its services.</li>
-<li>When and how: over the internet, as needed, when the app starts and checks your consent status (Google UMP; this check happens even if you decline ads, and may include your IP address and device information), when the ad SDK starts, when a rewarded ad is preloaded, when an ad is shown, and when usage statistics are sent.</li>
-<li>What: advertising ID (AAID or IDFA), IP address, device and app information, ad interaction data, approximate location (inferred from the IP address), diagnostics (app info and performance), app instance ID, and gameplay records (section 3-0).</li>
-<li>Purpose: serving ads, measuring ad performance, preventing fraud, and usage statistics.</li>
-<li>Retention: the developer does not receive or keep ad data, and views usage statistics in Google's tools. How long Google keeps it is governed by Google's Privacy Policy.</li>
-<li>How to refuse and what happens: on Android, reset your advertising ID or turn off personalization in device settings; on iOS, do not allow tracking; or decline consent where consent is requested. If you decline consent, usage statistics are not sent either. If you decline, ads may not be shown and you simply will not get ad rewards. The game remains fully playable.</li>
+<li>When and how: over the internet, as needed, when the app starts and checks your consent status (Google UMP; this check happens even if you decline ads, and may include your IP address and device information), when the ad SDK starts, when a rewarded ad is preloaded, when an ad is shown, when usage statistics are sent, and when crash reports are sent.</li>
+<li>What: advertising ID (AAID or IDFA), IP address, device and app information, ad interaction data, approximate location (inferred from the IP address), diagnostics (app info and performance), app instance ID, gameplay records (section 3-0), and crash reports and installation identifiers (section 3-2).</li>
+<li>Purpose: serving ads, measuring ad performance, preventing fraud, usage statistics, and finding and fixing errors.</li>
+<li>Retention: the developer does not receive or keep ad data, and views usage statistics and crash reports in Google's tools. Google keeps crash reports for 90 days and then starts deleting them. How long Google keeps other data is governed by Google's Privacy Policy.</li>
+<li>How to refuse and what happens: on Android, reset your advertising ID or turn off personalization in device settings; on iOS, do not allow tracking; or decline consent where consent is requested. If you decline consent, usage statistics and crash reports are not sent either. If you decline, ads may not be shown and you simply will not get ad rewards. The game remains fully playable.</li>
 </ul>
+<h2>3-2. Crash reports (Firebase Crashlytics)</h2>
+<p>The App uses Firebase Crashlytics to find and fix errors, on both Android and iPhone/iPad. When the App crashes or hits an error, the following is sent to Google.</p>
+<ul>
+<li>Crash record: the time of the error, the code the App was running and the error details, and the gameplay records leading up to it (section 3-0)</li>
+<li>Device and app information: device model, operating system version, app version, and the state of memory and storage</li>
+<li>Device state at that moment: screen orientation, whether the App was on screen, whether the proximity sensor was triggered, and whether the device is rooted or jailbroken</li>
+<li>Installation identifiers: random numbers created when the App is installed (Crashlytics installation UUID and Firebase installation ID)</li>
+</ul>
+<p>We do not send your name, contact details, or microphone sound. A crash report is usually sent the next time you open the App after the error. Google keeps crash reports for 90 days and then starts deleting them.</p>
+<p>Collection follows the same conditions as usage statistics (section 3-0): it starts only after the consent steps shown when the App first starts. In regions where consent is required, crash reports are sent only if you consent, and you can withdraw consent in the App's settings ("Choose ad consent again"). Records of errors that happen while collection is off stay on your device, and may be sent if you consent later.</p>
 <h2>4. Microphone</h2>
 <p>The App has an optional "cheer bonus" feature. When it is on, the App reads only the <b>loudness level</b> of surrounding sound through the microphone and uses it to calculate a bonus.</p>
 <ul>
@@ -76,12 +86,13 @@
 <li>Data on your device (progress, settings, control tuning, tutorials seen): exists only on your device and the developer does not keep it. It is deleted when you uninstall the App or clear its data. Microphone loudness values and sensor values are never stored and are discarded as soon as they are used.</li>
 <li>Ad consent choice: stored on your device by Google UMP and removed when you clear the App's data.</li>
 <li>Usage statistics: kept on Google's servers and deleted by Google when the retention period ends. To request deletion, email the address below.</li>
+<li>Crash reports: kept on Google's servers for 90 days, after which Google starts deleting them. Reports not yet sent are on your device and are deleted when you uninstall the App or clear its data.</li>
 <li>Data processed by the ad SDK (Google): the developer cannot delete it or set its retention period. Retention and deletion follow Google's Privacy Policy. Resetting your advertising ID in device settings breaks the link to your previous ID.</li>
 </ul>
 <h2>7. Your choices</h2>
 <ul>
 <li>Ads: reset your advertising ID or turn off ads personalization (Android device settings), or turn off tracking (iOS device settings).</li>
-<li>Ad consent and usage statistics: in regions where consent is required, change your choice with "Choose ad consent again" in the App's settings.</li>
+<li>Ad consent, usage statistics, and crash reports: in regions where consent is required, change your choice with "Choose ad consent again" in the App's settings.</li>
 <li>Microphone: turn it off in the App's settings, or revoke it in your device's app permissions.</li>
 <li>Data: uninstall the App or clear its data to delete everything stored on your device.</li>
 </ul>
@@ -95,10 +106,10 @@
 <p>You may ask at any time to access, correct, delete, or stop the processing of your personal information. The App does not store personal information on the developer's servers, so you can erase everything on your device by uninstalling the App or clearing its data. You can control advertising ID handling through your device settings (see section 7). For any other request, email the address above and we will reply without undue delay. A legal representative may make a request in the same way.</p>
 <h2>9-1. Information for users in the EEA and the UK (GDPR)</h2>
 <ul>
-<li>Controller: Park Jae-hwan (박재환). Contact: <a href="mailto:jsoftcorp.support@gmail.com">jsoftcorp.support@gmail.com</a>. The App does not store personal data on the developer's servers. Data handled by the ad SDK is processed by Google, which acts as an independent controller for ad serving and measurement. Google processes usage statistics (section 3-0) on the developer's behalf.</li>
-<li>Legal basis: your consent (GDPR Art. 6(1)(a)) for ad personalization, for usage statistics, and for storing or reading information on your device (such as the advertising ID), collected through Google's consent tool (UMP) before any ad is requested. For Google's own processing beyond that, including its legitimate interests, see Google's Privacy Policy. You can withdraw consent at any time in the App's settings ("Choose ad consent again"); withdrawal does not affect processing done before it.</li>
-<li>Your rights: access, rectification, erasure, restriction, objection, data portability, and withdrawal of consent. Email the address above to exercise them. We keep no data about you on servers of our own, so most requests are met by clearing the App's data. For requests about usage statistics, email the address above; for data held by Google, you can use Google's own privacy tools.</li>
-<li>Transfers outside the EEA/UK: ad data and usage statistics may be transferred to Google LLC in the United States and other countries (see section 3-1), under the safeguards described in Google's Privacy Policy.</li>
+<li>Controller: Park Jae-hwan (박재환). Contact: <a href="mailto:jsoftcorp.support@gmail.com">jsoftcorp.support@gmail.com</a>. The App does not store personal data on the developer's servers. Data handled by the ad SDK is processed by Google, which acts as an independent controller for ad serving and measurement. Google processes usage statistics (section 3-0) and crash reports (section 3-2) on the developer's behalf.</li>
+<li>Legal basis: your consent (GDPR Art. 6(1)(a)) for ad personalization, for usage statistics, for crash reports, and for storing or reading information on your device (such as the advertising ID), collected through Google's consent tool (UMP) before any ad is requested. For Google's own processing beyond that, including its legitimate interests, see Google's Privacy Policy. You can withdraw consent at any time in the App's settings ("Choose ad consent again"); withdrawal does not affect processing done before it.</li>
+<li>Your rights: access, rectification, erasure, restriction, objection, data portability, and withdrawal of consent. Email the address above to exercise them. We keep no data about you on servers of our own, so most requests are met by clearing the App's data. For requests about usage statistics or crash reports, email the address above; for data held by Google, you can use Google's own privacy tools.</li>
+<li>Transfers outside the EEA/UK: ad data, usage statistics, and crash reports may be transferred to Google LLC in the United States and other countries (see section 3-1), under the safeguards described in Google's Privacy Policy.</li>
 <li>Complaints: you have the right to lodge a complaint with the data protection supervisory authority in the country where you live or work, or where you believe a violation occurred (in the UK, the Information Commissioner's Office).</li>
 </ul>
 <h2>10. Remedies for privacy violations (Republic of Korea)</h2>
@@ -114,7 +125,7 @@
 <ul>
 <li>2026-11-14: Added international transfers, retention and deletion, age requirements, and EEA/UK (GDPR) information.</li>
 <li>2026-11-14: Listed approximate location (inferred from the IP address) and diagnostics (app info and performance) among the data collected and shared, to match the store's Data safety declaration.</li>
-<li>YYYY-MM-DD: Added usage statistics (Google Analytics for Firebase), the iOS advertising identifier (IDFA), and App Tracking Transparency (ATT).</li>
+<li>YYYY-MM-DD: Added usage statistics (Google Analytics for Firebase), the iOS advertising identifier (IDFA), App Tracking Transparency (ATT), and crash reports (Firebase Crashlytics).</li>
 </ul>
 <h2>12. Contact</h2>
 <p>For privacy questions, contact:</p>
