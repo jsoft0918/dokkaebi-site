@@ -14,7 +14,7 @@
   function q(s) { return toy.querySelector(s); }
   var TIME = 15, d = toy.dataset, board = q(".board"), startBox = q(".toy-start"), endBox = q(".toy-end");
   var go = startBox.querySelector("button"), cd = q(".toy-cd"), counter = q(".toy-n"), clock = q(".clock"), bar = q(".toy-bar i");
-  var playing = false, counting = false, left, score, wait, last;
+  var playing = false, counting = false, left, score, wait, last, away;
   var holes = [].map.call(toy.querySelectorAll(".hole"), function (el, i) {
     return { el: el, img: el.querySelector("img"), n: i + 1, up: false, fake: false, stay: 0, rest: 0 };
   });
@@ -65,8 +65,8 @@
   }
   function frame(now) {
     if (!playing) return;
-    var dt = Math.min(0.05, (now - last) / 1000);
-    last = now; left -= dt; wait -= dt;
+    var dt = Math.max(0, now - last) / 1000;   // 실제로 흐른 시간: 화면이 느려도 한 판은 15초
+    last = Math.max(last, now); left -= dt; wait -= dt;
     clock.textContent = Math.max(0, Math.ceil(left));
     bar.style.transform = "scaleX(" + Math.max(0, left / TIME) + ")";
     toy.classList.toggle("hurry", left < 5);
@@ -80,9 +80,13 @@
     left = TIME; score = 0; wait = 0.35;
     counter.textContent = "0";
     startBox.hidden = endBox.hidden = true;
-    playing = true; last = performance.now();
+    playing = true; last = away = performance.now();
     requestAnimationFrame(frame);
   }
+  // 다른 탭에 가 있던 시간은 세지 않는다
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) away = performance.now(); else if (playing) last += performance.now() - away;
+  });
   function ready() {
     if (playing || counting) return;
     counting = true;
@@ -108,16 +112,19 @@
   }
   go.addEventListener("click", ready);
   q(".again").addEventListener("click", ready);
-  // 공유: 휴대폰은 공유 창, 없으면 글과 주소를 복사
+  // 공유: 휴대폰은 공유 창, 없거나 실패하면 글과 주소를 복사 (이용자가 닫은 것은 실패가 아니다)
   q(".share").addEventListener("click", function () {
     var b = this, text = d.share.replace("{n}", score);
-    if (navigator.share) return navigator.share({ text: text, url: d.url }).catch(function () {});
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(text + " " + d.url).then(function () {
-      var old = b.dataset.name || (b.dataset.name = b.textContent);
-      b.textContent = d.copied;
-      setTimeout(function () { b.textContent = old; }, 1800);
-    }).catch(function () {});
+    function copy() {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text + " " + d.url).then(function () {
+        var old = b.dataset.name || (b.dataset.name = b.textContent);
+        b.textContent = d.copied;
+        setTimeout(function () { b.textContent = old; }, 1800);
+      }).catch(function () {});
+    }
+    if (!navigator.share) return copy();
+    navigator.share({ text: text, url: d.url }).catch(function (e) { if (e.name !== "AbortError") copy(); });
   });
 
   // 시작 전에는 두 마리가 나와 있다

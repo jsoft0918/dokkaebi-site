@@ -30,10 +30,10 @@
 <p>The App uses Google AdMob to show rewarded ads (currently in use). Ads are shown only when you choose to watch one.</p>
 <ul>
 <li>To serve ads, measure and analyze their performance, and prevent fraud, Google AdMob may collect and share with Google your <b>advertising ID (Android Advertising ID (AAID) or iOS Identifier for Advertisers (IDFA))</b>, IP address, device and app information, ad interaction data, <b>approximate location</b>, and <b>diagnostics (crash logs and app performance such as launch time)</b>.</li>
-<li>On iOS, the App asks for permission to track through Apple's App Tracking Transparency (ATT) prompt when it first starts, before any ad is requested. If you do not allow it, the IDFA is not collected. You can change this later in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
+<li>On iOS, the App asks for permission to track through Apple's App Tracking Transparency (ATT) prompt when it first starts, before any ad is requested. If you do not allow it, or have not answered yet, the IDFA is not collected. You can change this later in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
 <li>Here, <b>approximate location</b> means a city-level location that the ad SDK infers from your IP address; the App does not request the device's location permission and does not receive your precise location from GPS or any other source.</li>
 <li>On Android, you can reset your advertising ID or opt out of ads personalization in your device settings (Settings &gt; Google &gt; Ads).</li>
-<li>In the European Economic Area, the UK, and other regions that require consent, the App asks for your choice through Google's consent tool (UMP) when it first starts, before any ad is requested. If you decline, your data is not used for personalized ads (and ads may not be shown at all). You can change your choice later in the App's settings ("Choose ad consent again"; this button appears only in regions where consent is required). Your choice is stored on your device by UMP; the developer does not store it separately.</li>
+<li>In the European Economic Area, the UK, and other regions that require consent, the App asks for your choice through Google's consent tool (UMP) when it first starts, before any ad is requested. If you decline, your data is not used for personalized ads (and ads may not be shown at all). You can change your choice later in the App's settings ("Choose ad consent again"; this button appears only in regions where a choice is required). In some other regions, such as some US states, the same tool may offer an ad privacy choice. That choice applies to ads only. Your choice is stored on your device by UMP; the developer does not store it separately.</li>
 <li>For how Google handles this data, see Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</li>
 </ul>
 <p>We do not separately store your advertising ID or link it to your name or contact details.</p>
@@ -44,7 +44,12 @@
 <li>Sent together with them: app instance ID, advertising ID (if allowed), device and app information, and an approximate location estimated from the IP address</li>
 </ul>
 <p>We do not send your name or contact details, microphone sound or loudness, or sensor values. The developer views this information as statistics.</p>
-<p>Collection starts only after the consent steps shown when the App first starts (the tracking prompt on iOS, and the consent form in regions where consent is required). In regions where consent is required, this information is sent only if you consent, and you can withdraw consent in the App's settings ("Choose ad consent again").</p>
+<p>Collection starts only after the App has checked your consent status through Google's consent tool (UMP) at startup.</p>
+<ul>
+<li>In the EEA, the UK, and other regions that require consent: this information is sent only if you agree to both "storing and accessing information on your device" and "Google" in the consent form. If you withdraw consent with "Choose ad consent again" in the App's settings, it is no longer sent from then on.</li>
+<li>In other regions: this information is sent without asking for separate consent. The ad privacy choice in some US states does not turn off usage statistics or crash reports.</li>
+<li>Tracking prompt on iOS: even if you do not allow tracking, usage statistics and crash reports are sent under the conditions above, without the IDFA. If the prompt gets no answer, the App waits a short while (up to 3 minutes), moves on to the next step, and starts collection if the conditions above are met.</li>
+</ul>
 <h2>3-1. International transfers of data</h2>
 <p>The App itself sends nothing to the developer. The transfers below are made by the Google AdMob SDK and the Firebase SDK built into the App.</p>
 <ul>
@@ -54,7 +59,7 @@
 <li>What: advertising ID (AAID or IDFA), IP address, device and app information, ad interaction data, approximate location (inferred from the IP address), diagnostics (crash logs and app performance such as launch time), app instance ID, gameplay records (section 3-0), and crash reports and installation identifiers (section 3-2).</li>
 <li>Purpose: serving ads, measuring ad performance, preventing fraud, usage statistics, and finding and fixing errors.</li>
 <li>Retention: the developer does not receive or keep ad data, and views usage statistics and crash reports in Google's tools. Google keeps crash reports for 90 days and then starts deleting them. How long Google keeps other data is governed by Google's Privacy Policy.</li>
-<li>How to refuse and what happens: on Android, reset your advertising ID or turn off personalization in device settings; on iOS, do not allow tracking; or decline consent where consent is requested. If you decline consent, usage statistics and crash reports are not sent either. If you decline, ads may not be shown and you simply will not get ad rewards. The game remains fully playable.</li>
+<li>How to refuse and what happens: on Android, reset your advertising ID or turn off personalization in device settings; on iOS, do not allow tracking; or decline consent where consent is requested. If you decline consent in a region that requires it, usage statistics and crash reports are not sent either (see section 3-0 for the exact conditions). If you decline, ads may not be shown and you simply will not get ad rewards. The game remains fully playable.</li>
 </ul>
 <h2>3-2. Crash reports (Firebase Crashlytics)</h2>
 <p>The App uses Firebase Crashlytics to find and fix errors, on both Android and iPhone/iPad. When the App crashes or hits an error, the following is sent to Google.</p>
@@ -65,11 +70,11 @@
 <li>Installation identifiers: random numbers created when the App is installed (Crashlytics installation UUID and Firebase installation ID)</li>
 </ul>
 <p>We do not send your name, contact details, or microphone sound. A crash report is usually sent the next time you open the App after the error. Google keeps crash reports for 90 days and then starts deleting them.</p>
-<p>Collection follows the same conditions as usage statistics (section 3-0): it starts only after the consent steps shown when the App first starts. In regions where consent is required, crash reports are sent only if you consent, and you can withdraw consent in the App's settings ("Choose ad consent again"). If you withdraw consent, collection stops and crash reports that have not been sent yet are not sent. They are deleted the next time you open the App.</p>
+<p>Crash reports are collected and sent only under the same conditions as usage statistics (section 3-0). In regions where consent is required, you can withdraw consent in the App's settings ("Choose ad consent again"). Once you withdraw consent, crash reports are no longer sent. Until you close the App, a crash may still be recorded on your device. Crash reports left on your device are not sent, and are deleted the next time you open the App and it checks your consent status.</p>
 <h2>4. Microphone</h2>
 <p>The App has an optional "cheer bonus" feature. When it is on, the App reads only the <b>loudness level</b> of surrounding sound through the microphone and uses it to calculate a bonus.</p>
 <ul>
-<li>Sound is not recorded, saved, or sent anywhere. Only a loudness number is used briefly on your device and then discarded.</li>
+<li>Sound is never saved or sent to a server. Loudness is measured on your device, and only that number is used briefly and then discarded.</li>
 <li>The App does not ask for microphone permission when it launches. It asks the first time you enter a stall (or when you turn the feature on in settings), after telling you why. The game can be played fully without granting it; if you decline, only this feature turns off.</li>
 <li>Turn off "Cheer Bonus (Mic)" in the App's settings to stop microphone use. The feature starts out turned on.</li>
 </ul>
