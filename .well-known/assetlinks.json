@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.jsoftcorp.dokkaebi",
-      "sha256_cert_fingerprints": ["FE:62:D9:B6:C7:11:E3:2B:E7:02:F6:4E:95:F6:C5:57:3F:6F:3A:4A:58:76:B1:8F:B6:D4:7D:0C:A4:B9:AF:DE"]
+      "sha256_cert_fingerprints": ["FE:62:D9:B6:C7:11:E3:2B:E7:02:F6:4E:95:F6:C5:57:3F:6F:3A:4A:58:76:B1:8F:B6:D4:7D:0C:A4:B9:AF:DE", "F7:78:AC:EF:FC:6A:56:F6:0D:8E:13:01:6B:DE:01:64:E6:F1:1F:94:5A:17:E9:59:2C:56:EB:26:C6:34:3C:37", "46:53:49:85:03:E0:FB:37:70:91:32:07:0A:29:0A:46:8B:A9:9E:55:C0:B1:76:4E:8F:BF:91:5A:23:13:74:0A"]
     }
   }
 ]
